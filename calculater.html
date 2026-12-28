@@ -5,7 +5,7 @@
         <style>
             body{
                 margin: 0;
-                background-color: rgba(0, 0, 0, 0.362);
+                
             }
             main{
 
@@ -32,6 +32,7 @@
                 grid-template-columns: 60px 60px 60px 60px ;
                 column-gap: 4px;
             }
+
             .calculate input{
                 font-size: 20px;
                 width: 254px;
@@ -45,6 +46,11 @@
                 font-size: 20px;
                 
                 
+            }
+            .modeChangingButton{
+                background-color: white;
+                border-width: thin;
+                border: solid;
             }
             button{
                 border-radius: 8px;
@@ -83,8 +89,26 @@
         </style>
     </head>
     <body>
+        
         <main>
-            <h1>MY Calculater</h1>
+            <button class="js-darkModeButton  modeChangingButton" 
+                onclick="
+                    
+                if(document.querySelector('.js-darkModeButton').innerHTML==='light') {
+                    
+                    darkMode();
+                    document.querySelector('.js-darkModeButton').innerHTML='dark'
+
+                }
+                else{
+                    
+                    darkMode();
+                    document.querySelector('.js-darkModeButton').innerHTML='light';
+                }
+                
+            ">light</button>
+            
+            <h1 class="js-page-headder">MY Calculater</h1>
             <div class="frame">
                 
                 <div>
@@ -252,6 +276,20 @@
             function updateDisplayValue(){
                 document.querySelector('.display').value= inputValue;
             }
+
+            function darkMode(){
+                if(document.querySelector('.js-darkModeButton').innerHTML==='light'){
+                    document.querySelector('body').style.backgroundColor='black';
+                    document.querySelector('.js-page-headder').style.color='white';
+
+                }
+                else{
+                    document.querySelector('body').style.backgroundColor='white';
+                    document.querySelector('.js-page-headder').style.color='black';
+                }
+            }
+
+           
         </script>
     </body>
 </html>
