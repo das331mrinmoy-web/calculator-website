@@ -5,7 +5,7 @@
         <style>
             body{
                 margin: 0;
-                
+
             }
             main{
 
@@ -18,14 +18,19 @@
             
             .calculate{
                 display: grid;
-                
-                grid-template-rows: 70px repeat(4,60px);
+                height: auto;
+                grid-template-rows: 70px repeat(4,60px);/*change it 5 to 4*/
                 row-gap: 4px;
+                grid-auto-rows: 60px;
                 justify-content: center;
                 margin-left: 2px;
                 border: none;
 
                 
+            }
+            /*hides the empty div and prevents an ectra row-gap when closed*/
+            #js-new-extend-Buttons:empty{
+                display: none;
             }
             .row{
                 display: grid;
@@ -69,26 +74,47 @@
                 font-weight: 500;
 
             }
+            #cs-executionBtn{
+                background-color: rgb(147, 169, 192);
+            }
            * {
                  box-sizing: border-box;
             }
 
-.frame {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    width: 300px;
-    
-    flex: none;
-    padding: 20px;
-    border: 2px solid black;
-    border-radius: 8px;
-    background-color: rgb(110, 110, 110);
-}
+            .frame {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                width: 300px;
+                
+                flex: none;
+                padding: 20px;
+                border: 2px solid black;
+                border-radius: 8px;
+                background-color: rgb(110, 110, 110);
+            }
+            .extend-button-icon{
+                width: 20px;
+                height: 20px;
+            
+            }
+            .extened-button{
+                background-color: rgb(235, 201, 156);
+            }
+            .extened-button:hover{
+                background-color: rgb(97, 111, 125);
+            }
+            .root-icon{
+                width: 10px;
+                height: 10px;
+            }
+           
         </style>
     </head>
     <body>
+        <button class="js-extend-button">
+            <img src="ruler-triangle.png" alt="extend" class="extend-button-icon"></button>
         
         <main>
             <button class="js-darkModeButton  modeChangingButton" 
@@ -176,8 +202,67 @@
                                     break;   
                                 case '-':
                                     inputValue=String(firstOperand-secondOperand);
-                                    break;    
+                                    break; 
+                                case '^':
+                                    let result1=1;
+                                    if(firstOperand===0 && secondOperand===0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+                                    }
+                                    else{
+                                        for(let i=1;i<=secondOperand;i++){
+                                        result1=result1*firstOperand;
+                                        }
+                                        inputValue=String(result1);
+
+                                    }
+                                     
+                                    break;
                                 
+                                case 'log':
+                                    if(secondOperand<=0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+
+                                    }
+                                    else{
+                                        inputValue=String(Math.log10(secondOperand));
+                                    }    
+                                    break;
+
+                                case 'ln':
+                                    if(secondOperand<=0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='-infinity';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+
+                                    }
+                                    else{
+                                        inputValue=String(Math.log(secondOperand));
+                                    }    
+                                    break;
+                                    
+                                case 'sqrt':
+                                    if(secondOperand<0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+                                    }    
+                                    else{
+                                        inputValue=String(Math.sqrt(secondOperand));
+                                    }
+                                    break;
+                                    
                                 default:
                                     inputValue='undefined';    
                             }
@@ -185,7 +270,7 @@
                         if(!hasError){
                             document.querySelector('.display').value=`${inputValue}`;
                         }
-                        ">=</button><!--= does not need to append something in display sting value 
+                        " id="cs-executionBtn">=</button><!--= does not need to append something in display sting value 
                         rathe it perform the execution of expression .-->
                     
                     </div>
@@ -254,6 +339,7 @@
 
 
                     </div>
+                    <div class="row" id="js-new-extend-Buttons"></div>
 
                 </div>
             
@@ -272,6 +358,7 @@
             let secondOperand='';
             let result='';
 
+            let isChanged = false;
 
             function updateDisplayValue(){
                 document.querySelector('.display').value= inputValue;
@@ -289,7 +376,52 @@
                 }
             }
 
+            //new extended version functions are appears
+            const extendBtnElm = document.querySelector('.js-extend-button');
+            const extendDiv = document.querySelector('#js-new-extend-Buttons');
+
+            extendBtnElm.addEventListener('click',()=>{
+                isChanged=!isChanged;
+                if(isChanged){
+                    extendDiv.innerHTML=`
+                        <button class="extened-button" onclick="
+                            
+                            inputValue ='';
+                            operator='log';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">log</button>
+
+                        <button class="extened-button" onclick="
+                            
+                            inputValue ='';
+                            operator='ln';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">ln</button>
+
+                        <button class="extened-button"  onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='^';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">^</button>
+                        <button class="extened-button" onclick="
+                            inputValue='';
+                            operator='sqrt';
+
+                            document.querySelector('.display').value = operator;
+
+                        "><img class="root-icon" src="square-root.png" alt="root"></button>`;
+                }else{
+                    extendDiv.innerHTML = '';   
+                }
+            });
            
         </script>
     </body>
-</html>
+<
