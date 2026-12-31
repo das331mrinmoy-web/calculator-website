@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculater practice</title>
+        <style>
+            body{
+                margin: 0;
+
+            }
+            main{
+
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .calculate{
+                display: grid;
+                height: auto;
+                grid-template-rows: 70px repeat(4,60px);/*change it 5 to 4*/
+                row-gap: 4px;
+                grid-auto-rows: 60px;
+                justify-content: center;
+                margin-left: 2px;
+                border: none;
+
+                
+            }
+            /*hides the empty div and prevents an ectra row-gap when closed*/
+            #js-new-extend-Buttons:empty{
+                display: none;
+            }
+            .row{
+                display: grid;
+                grid-template-columns: 60px 60px 60px 60px ;
+                column-gap: 4px;
+            }
+
+            .calculate input{
+                font-size: 20px;
+                width: 254px;
+                padding: 0 10px;
+                margin-left: px;
+                background-color: rgba(199, 255, 255, 0.769);
+                border: solid;
+                border-radius: 4px;
+                outline: none;
+                color: black;
+                font-size: 20px;
+                
+                
+            }
+            .modeChangingButton{
+                background-color: white;
+                border-width: thin;
+                border: solid;
+            }
+            button{
+                border-radius: 8px;
+                border: solid;
+                background-color: antiquewhite;
+            }
+            
+            button:hover{
+                cursor: pointer;
+                background-color: rgb(255, 225, 186);
+                box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.447);
+            }
+            button:active{
+                background-color:rgb(251, 19, 123);
+                color: black;
+                font-weight: 500;
+
+            }
+            #cs-executionBtn{
+                background-color: rgb(147, 169, 192);
+            }
+           * {
+                 box-sizing: border-box;
+            }
+
+            .frame {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                width: 300px;
+                
+                flex: none;
+                padding: 20px;
+                border: 2px solid black;
+                border-radius: 8px;
+                background-color: rgb(110, 110, 110);
+            }
+            .extend-button-icon{
+                width: 20px;
+                height: 20px;
+            
+            }
+            .extened-button{
+                background-color: rgb(235, 201, 156);
+            }
+            .extened-button:hover{
+                background-color: rgb(97, 111, 125);
+            }
+            .root-icon{
+                width: 10px;
+                height: 10px;
+            }
+           
+        </style>
+    </head>
+    <body>
+        <button class="js-extend-button">
+            <img src="images/ruler-triangle.png" alt="extend" class="extend-button-icon"></button>
+        
+        <main>
+            <button class="js-darkModeButton  modeChangingButton" 
+                onclick="
+                    
+                if(document.querySelector('.js-darkModeButton').innerHTML==='light') {
+                    
+                    darkMode();
+                    document.querySelector('.js-darkModeButton').innerHTML='dark'
+
+                }
+                else{
+                    
+                    darkMode();
+                    document.querySelector('.js-darkModeButton').innerHTML='light';
+                }
+                
+            ">light</button>
+            
+            <h1 class="js-page-headder">MY Calculater</h1>
+            <div class="frame">
+                
+                <div>
+                    <h3 style="padding: none;
+                    margin-left: 70px;
+                    margin-top: 0;
+                    margin-bottom: 0; ">MYcalculater</h3>
+                </div>
+               
+                
+                <div class="calculate">
+                    <input type="text" 
+                    class="display" readonly>
+                    <div class="row">
+                        <button onclick="
+                            inputValue=''
+                            updateDisplayValue()">C</button><!--because C press means clear all there += is not applied instade relpace all previous 
+                            string in inputValue varalble with 'empty string'-->
+                        <button onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='/';
+                            
+                            document.querySelector('.display').value= operator;
+
+                            //figerput how to transfer the operator---- 
+                           // updateDisplayValue()">/</button>
+                        <button onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='*';
+                            
+                            document.querySelector('.display').value= operator;
+                                
+                           // inputValue+=' * '
+                           // updateDisplayValue()">*</button>
+                        <!--collecting second operator when clicking =-->    
+                        <button onclick="
+                            secondOperand=Number(inputValue);
+                            let hasError=false;  //'false' for all normal statement, reasign it to 'true' when error occurs and spical case for display instade not normal evveryone statement 
+                            
+                            switch(operator){
+                                case '/':
+                                    if(secondOperand===0){
+                                        hasError=true;//introduce thsi boolean value variable 
+                                        //to manage the specific statement execution when error occurs it runs 
+                                        // the overright statement  for display at last has now=t occurs because i bounded that staten=ment in if condition 
+                                        //and when ever error occurs hasError become true and the last condid=tion if statement become false thereforthat not execute 
+                                        //i have to do it because the last display statement for all operations but the error display a spical one to seperate those both i use this veriable method 
+                                        document.querySelector('.display').value='Error';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';//reset all inputvalue and operands 
+                                    }else{
+                                        inputValue=String(firstOperand/secondOperand);
+                                    }
+                                   
+                                   break; 
+
+                                case '*':
+                                    inputValue=String(firstOperand*secondOperand);
+                                    break;
+                                case '+':
+                                    inputValue=String(firstOperand+secondOperand); 
+                                    break;   
+                                case '-':
+                                    inputValue=String(firstOperand-secondOperand);
+                                    break; 
+                                case '^':
+                                    let result1=1;
+                                    if(firstOperand===0 && secondOperand===0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+                                    }
+                                    else{
+                                        for(let i=1;i<=secondOperand;i++){
+                                        result1=result1*firstOperand;
+                                        }
+                                        inputValue=String(result1);
+
+                                    }
+                                     
+                                    break;
+                                
+                                case 'log':
+                                    if(secondOperand<=0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+
+                                    }
+                                    else{
+                                        inputValue=String(Math.log10(secondOperand));
+                                    }    
+                                    break;
+
+                                case 'ln':
+                                    if(secondOperand<=0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='-infinity';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+
+                                    }
+                                    else{
+                                        inputValue=String(Math.log(secondOperand));
+                                    }    
+                                    break;
+                                    
+                                case 'sqrt':
+                                    if(secondOperand<0){
+                                        hasError=true;
+                                        document.querySelector('.display').value='undefined';
+                                        inputValue='';
+                                        firstOperand='';
+                                        secondOperand='';
+                                    }    
+                                    else{
+                                        inputValue=String(Math.sqrt(secondOperand));
+                                    }
+                                    break;
+                                    
+                                default:
+                                    inputValue='undefined';    
+                            }
+                        
+                        if(!hasError){
+                            document.querySelector('.display').value=`${inputValue}`;
+                        }
+                        " id="cs-executionBtn">=</button><!--= does not need to append something in display sting value 
+                        rathe it perform the execution of expression .-->
+                    
+                    </div>
+                
+                    <div class="row">
+                        <button onclick="
+                            inputValue+='7'
+                            updateDisplayValue()">7</button>
+                        <button onclick="
+                            inputValue+='8'
+                            updateDisplayValue()">8</button>
+                        <button onclick="
+                            inputValue+='9'
+                            updateDisplayValue()">9</button>
+                        <button onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='+';
+                            
+                            document.querySelector('.display').value= operator;
+
+                           // inputValue+=' + '
+                           // updateDisplayValue()">+</button>
+                        
+                    </div>
+
+                    <div class="row">
+                        <button onclick="
+                            inputValue+='4'
+                            updateDisplayValue()">4</button>
+                        <button onclick="
+                            inputValue+='5'
+                            updateDisplayValue()">5</button>
+                        <button onclick="
+                            inputValue+='6'
+                            updateDisplayValue()">6</button>
+                        <button onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='-';
+                            
+                            document.querySelector('.display').value= operator;
+
+                           // inputValue+=' - '
+                           //updateDisplayValue()">-</button>
+                        
+                    </div>
+
+                    <div class="row">
+                        <button onclick="
+                            inputValue+='1'
+                            updateDisplayValue()">1</button>
+                        <button onclick="
+                            inputValue+='2'
+                            updateDisplayValue()">2</button>
+                        <button onclick="
+                            inputValue+='3'
+                            updateDisplayValue()">3</button>
+                        <button onclick="
+                            inputValue+='0'
+                            updateDisplayValue()">0</button>
+                        <!--how does this += work in secuential dsiplaying the numbers like 11 by clicking button 1 by two times -->
+                        <!--same i use in zero but it does not display as clicking zero olny but when 
+                         i click next button it appeare with zero previous i click -->
+                        <!--some time it automatically adding numbers instade of displaying in sequence -->
+
+
+                    </div>
+                    <div class="row" id="js-new-extend-Buttons"></div>
+
+                </div>
+            
+            </div>
+            
+
+           
+
+            
+            
+        </main>
+        <script>
+            let inputValue='';
+            let operator='';
+            let firstOperand='';
+            let secondOperand='';
+            let result='';
+
+            let isChanged = false;
+
+            function updateDisplayValue(){
+                document.querySelector('.display').value= inputValue;
+            }
+
+            function darkMode(){
+                if(document.querySelector('.js-darkModeButton').innerHTML==='light'){
+                    document.querySelector('body').style.backgroundColor='black';
+                    document.querySelector('.js-page-headder').style.color='white';
+
+                }
+                else{
+                    document.querySelector('body').style.backgroundColor='white';
+                    document.querySelector('.js-page-headder').style.color='black';
+                }
+            }
+
+            //new extended version functions are appears
+            const extendBtnElm = document.querySelector('.js-extend-button');
+            const extendDiv = document.querySelector('#js-new-extend-Buttons');
+
+            extendBtnElm.addEventListener('click',()=>{
+                isChanged=!isChanged;
+                if(isChanged){
+                    
+                    extendDiv.innerHTML=`
+                        <button class="extened-button" onclick="
+                            
+                            inputValue ='';
+                            operator='log';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">log</button>
+
+                        <button class="extened-button" onclick="
+                            
+                            inputValue ='';
+                            operator='ln';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">ln</button>
+
+                        <button class="extened-button"  onclick="
+                            firstOperand=Number(inputValue);
+                            inputValue ='';
+                            operator='^';
+                            
+
+                            document.querySelector('.display').value = operator;
+                        ">^</button>
+                        <button class="extened-button" onclick="
+                            inputValue='';
+                            operator='sqrt';
+
+                            document.querySelector('.display').value = operator;
+
+                        "><img class="root-icon" src="images/square-root.png" alt="root"></button>`;
+                }else{
+                    extendDiv.innerHTML = '';   
+                }
+            });
+           
+        </script>
+    </body>
+<
