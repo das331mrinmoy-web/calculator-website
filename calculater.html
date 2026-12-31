@@ -114,7 +114,7 @@
     </head>
     <body>
         <button class="js-extend-button">
-            <img src="ruler-triangle.png" alt="extend" class="extend-button-icon"></button>
+            <img src="images/ruler-triangle.png" alt="extend" class="extend-button-icon"></button>
         
         <main>
             <button class="js-darkModeButton  modeChangingButton" 
@@ -383,6 +383,7 @@
             extendBtnElm.addEventListener('click',()=>{
                 isChanged=!isChanged;
                 if(isChanged){
+                    
                     extendDiv.innerHTML=`
                         <button class="extened-button" onclick="
                             
@@ -416,7 +417,7 @@
 
                             document.querySelector('.display').value = operator;
 
-                        "><img class="root-icon" src="square-root.png" alt="root"></button>`;
+                        "><img class="root-icon" src="images/square-root.png" alt="root"></button>`;
                 }else{
                     extendDiv.innerHTML = '';   
                 }
